@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/moving_platform.gd" id="1_plat_gd"]
+[ext_resource type="Shader" path="res://shaders/cavern_rock.gdshader" id="2_rock"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plat"]
+size = Vector3(4.2, 0.6, 4.2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_plat"]
+render_priority = 0
+shader = ExtResource("2_rock")
+shader_parameter/base_color = Color(0.26, 0.3, 0.38, 1)
+shader_parameter/moss_color = Color(0.22, 0.65, 0.78, 1)
+shader_parameter/moss_amount = 0.25
+shader_parameter/grain_scale = 2.0
+shader_parameter/rim_strength = 0.65
+
+[sub_resource type="BoxMesh" id="BoxMesh_plat"]
+size = Vector3(4.2, 0.6, 4.2)
+
+[node name="MovingPlatform" type="AnimatableBody3D"]
+script = ExtResource("1_plat_gd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_plat")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_plat")
+mesh = SubResource("BoxMesh_plat")

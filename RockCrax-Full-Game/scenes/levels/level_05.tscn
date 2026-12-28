@@ -1,0 +1,123 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Shader" path="res://shaders/cavern_rock.gdshader" id="2_rock"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/crystal.tscn" id="4_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="5_cp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/level_exit.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/moving_platform.tscn" id="7_plat"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/hazard_lava.tscn" id="8_haz"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5"]
+sky_top_color = Color(0.18, 0.06, 0.04, 1)
+sky_horizon_color = Color(0.45, 0.16, 0.08, 1)
+ground_bottom_color = Color(0.12, 0.03, 0.02, 1)
+ground_horizon_color = Color(0.32, 0.1, 0.05, 1)
+
+[sub_resource type="Sky" id="Sky_5"]
+sky_material = SubResource("ProceduralSkyMaterial_5")
+
+[sub_resource type="Environment" id="Environment_5"]
+background_mode = 2
+sky = SubResource("Sky_5")
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.28, 0.18, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.9
+fog_enabled = true
+fog_light_color = Color(0.42, 0.16, 0.08, 1)
+fog_density = 0.013
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_obsidian"]
+render_priority = 0
+shader = ExtResource("2_rock")
+shader_parameter/base_color = Color(0.15, 0.12, 0.14, 1)
+shader_parameter/moss_color = Color(0.45, 0.18, 0.08, 1)
+shader_parameter/moss_amount = 0.2
+
+[node name="Level05_MagmaVent" type="Node3D"]
+script = ExtResource("1_ctrl")
+level_number = 5
+level_title = "Magma Vent"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_5")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 22, 0)
+light_color = Color(1, 0.65, 0.42, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="CavernGeometry" type="Node3D" parent="."]
+
+[node name="StartBasalt" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(12, 1, 12)
+material = SubResource("ShaderMaterial_obsidian")
+
+[node name="PillarA" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -12)
+use_collision = true
+size = Vector3(4.5, 2, 4.5)
+material = SubResource("ShaderMaterial_obsidian")
+
+[node name="PillarB" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -20)
+use_collision = true
+size = Vector3(4.5, 2, 4.5)
+material = SubResource("ShaderMaterial_obsidian")
+
+[node name="VentIsland" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -31)
+use_collision = true
+size = Vector3(12, 1.4, 10)
+material = SubResource("ShaderMaterial_obsidian")
+
+[node name="PillarC" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -45)
+use_collision = true
+size = Vector3(5, 2, 5)
+material = SubResource("ShaderMaterial_obsidian")
+
+[node name="CalderaExit" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -58)
+use_collision = true
+size = Vector3(13, 1.4, 12)
+material = SubResource("ShaderMaterial_obsidian")
+
+[node name="MagmaSea" parent="." instance=ExtResource("8_haz")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -30)
+scale = Vector3(6, 1, 9)
+
+[node name="ThermalLift" parent="." instance=ExtResource("7_plat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -38.5)
+move_offset = Vector3(0, 2.6, 0)
+travel_time = 2.0
+
+[node name="Crystals" type="Node3D" parent="."]
+
+[node name="Crystal1" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.6, -12)
+
+[node name="Crystal2" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.6, -20)
+
+[node name="Crystal3" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.6, -45)
+
+[node name="Crystal4" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 7.2, -57)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("5_cp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -31)
+
+[node name="LevelExit" parent="." instance=ExtResource("6_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.2, -62)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)

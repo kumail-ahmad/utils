@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/crystal_pickup.gd" id="1_crystal_gd"]
+[ext_resource type="Shader" path="res://shaders/crystal_glow.gdshader" id="2_glow"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_col"]
+radius = 0.85
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crys"]
+render_priority = 0
+shader = ExtResource("2_glow")
+shader_parameter/crystal_color = Color(0.25, 0.88, 1, 1)
+shader_parameter/pulse_speed = 3.0
+shader_parameter/glow_energy = 2.4
+
+[sub_resource type="PrismMesh" id="PrismMesh_main"]
+size = Vector3(0.48, 0.95, 0.48)
+
+[sub_resource type="PrismMesh" id="PrismMesh_side"]
+size = Vector3(0.28, 0.55, 0.28)
+
+[node name="Crystal" type="Area3D"]
+script = ExtResource("1_crystal_gd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_col")
+
+[node name="MainShard" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_crys")
+mesh = SubResource("PrismMesh_main")
+
+[node name="SideShardA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, -0.5, 0, 0.5, 0.866, 0, 0, 0, 1, 0.22, -0.15, 0.08)
+material_override = SubResource("ShaderMaterial_crys")
+mesh = SubResource("PrismMesh_side")
+
+[node name="SideShardB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.866, 0.5, 0, -0.5, 0.866, 0, 0, 0, 1, -0.22, -0.15, -0.08)
+material_override = SubResource("ShaderMaterial_crys")
+mesh = SubResource("PrismMesh_side")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(0.3, 0.88, 1, 1)
+light_energy = 1.8
+omni_range = 6.0

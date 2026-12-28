@@ -1,0 +1,93 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu_gd"]
+[ext_resource type="Shader" path="res://shaders/cavern_rock.gdshader" id="2_rock"]
+[ext_resource type="Shader" path="res://shaders/crystal_glow.gdshader" id="3_glow"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_menu"]
+sky_top_color = Color(0.06, 0.08, 0.16, 1)
+sky_horizon_color = Color(0.14, 0.22, 0.34, 1)
+ground_bottom_color = Color(0.04, 0.05, 0.09, 1)
+ground_horizon_color = Color(0.1, 0.14, 0.22, 1)
+
+[sub_resource type="Sky" id="Sky_menu"]
+sky_material = SubResource("ProceduralSkyMaterial_menu")
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 2
+sky = SubResource("Sky_menu")
+ambient_light_source = 2
+ambient_light_color = Color(0.25, 0.35, 0.48, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.85
+fog_enabled = true
+fog_light_color = Color(0.14, 0.22, 0.34, 1)
+fog_density = 0.014
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_diorama"]
+render_priority = 0
+shader = ExtResource("2_rock")
+shader_parameter/base_color = Color(0.2, 0.21, 0.28, 1)
+shader_parameter/moss_color = Color(0.18, 0.36, 0.3, 1)
+shader_parameter/moss_amount = 0.35
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_spire"]
+render_priority = 0
+shader = ExtResource("3_glow")
+shader_parameter/crystal_color = Color(0.3, 0.88, 1, 1)
+shader_parameter/pulse_speed = 2.0
+shader_parameter/glow_energy = 2.6
+
+[sub_resource type="PrismMesh" id="PrismMesh_spire"]
+size = Vector3(2.2, 6.5, 2.2)
+
+[sub_resource type="PrismMesh" id="PrismMesh_spire2"]
+size = Vector3(1.4, 4.2, 1.4)
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_menu_gd")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_menu")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 14, 0)
+light_energy = 1.1
+
+[node name="Diorama" type="Node3D" parent="."]
+
+[node name="BaseIsland" type="CSGBox3D" parent="Diorama"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+size = Vector3(12, 1.2, 12)
+material = SubResource("ShaderMaterial_diorama")
+
+[node name="GiantSpire" type="MeshInstance3D" parent="Diorama"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+material_override = SubResource("ShaderMaterial_spire")
+mesh = SubResource("PrismMesh_spire")
+
+[node name="SideSpireA" type="MeshInstance3D" parent="Diorama"]
+transform = Transform3D(0.92, -0.38, 0, 0.38, 0.92, 0, 0, 0, 1, 2.1, 2.0, -1.2)
+material_override = SubResource("ShaderMaterial_spire")
+mesh = SubResource("PrismMesh_spire2")
+
+[node name="SideSpireB" type="MeshInstance3D" parent="Diorama"]
+transform = Transform3D(0.92, 0.38, 0, -0.38, 0.92, 0, 0, 0, 1, -2.0, 1.8, 1.4)
+material_override = SubResource("ShaderMaterial_spire")
+mesh = SubResource("PrismMesh_spire2")
+
+[node name="CoreLight" type="OmniLight3D" parent="Diorama"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0, 0)
+light_color = Color(0.32, 0.9, 1, 1)
+light_energy = 3.2
+omni_range = 18.0
+
+[node name="DioramaPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+
+[node name="Camera3D" type="Camera3D" parent="DioramaPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.34, 0, -0.34, 0.94, 0, 3.2, 12.5)
+current = true
+fov = 60.0

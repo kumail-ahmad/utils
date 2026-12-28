@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_exit.gd" id="1_exit_gd"]
+[ext_resource type="Shader" path="res://shaders/crystal_glow.gdshader" id="2_glow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
+size = Vector3(2.8, 3.6, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arch"]
+albedo_color = Color(0.24, 0.25, 0.3, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+size = Vector3(0.7, 3.8, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_top"]
+size = Vector3(4.2, 0.75, 1.1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_portal"]
+render_priority = 0
+shader = ExtResource("2_glow")
+shader_parameter/crystal_color = Color(0.25, 0.95, 0.55, 1)
+shader_parameter/pulse_speed = 2.4
+shader_parameter/glow_energy = 2.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_core"]
+size = Vector3(2.5, 3.2, 0.22)
+
+[node name="LevelExit" type="Area3D"]
+script = ExtResource("1_exit_gd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shape = SubResource("BoxShape3D_exit")
+
+[node name="LeftPillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.9, 0)
+material_override = SubResource("StandardMaterial3D_arch")
+mesh = SubResource("BoxMesh_pillar")
+
+[node name="RightPillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.9, 0)
+material_override = SubResource("StandardMaterial3D_arch")
+mesh = SubResource("BoxMesh_pillar")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0)
+material_override = SubResource("StandardMaterial3D_arch")
+mesh = SubResource("BoxMesh_top")
+
+[node name="PortalCore" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+material_override = SubResource("ShaderMaterial_portal")
+mesh = SubResource("BoxMesh_core")
+
+[node name="PortalLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0.8)
+light_color = Color(0.25, 0.95, 0.55, 1)
+light_energy = 2.6
+omni_range = 10.0

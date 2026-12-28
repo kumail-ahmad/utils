@@ -1,0 +1,114 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Shader" path="res://shaders/cavern_rock.gdshader" id="2_rock"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/crystal.tscn" id="4_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="5_cp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/level_exit.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/moving_platform.tscn" id="7_plat"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2"]
+sky_top_color = Color(0.05, 0.1, 0.22, 1)
+sky_horizon_color = Color(0.14, 0.28, 0.42, 1)
+ground_bottom_color = Color(0.04, 0.06, 0.12, 1)
+ground_horizon_color = Color(0.1, 0.18, 0.28, 1)
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("ProceduralSkyMaterial_2")
+
+[sub_resource type="Environment" id="Environment_2"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 2
+ambient_light_color = Color(0.24, 0.38, 0.52, 1)
+ambient_light_energy = 0.78
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.85
+fog_enabled = true
+fog_light_color = Color(0.14, 0.28, 0.4, 1)
+fog_density = 0.012
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cyan"]
+render_priority = 0
+shader = ExtResource("2_rock")
+shader_parameter/base_color = Color(0.18, 0.22, 0.32, 1)
+shader_parameter/moss_color = Color(0.16, 0.45, 0.58, 1)
+shader_parameter/moss_amount = 0.35
+
+[node name="Level02_CrystalBridge" type="Node3D"]
+script = ExtResource("1_ctrl")
+level_number = 2
+level_title = "Crystal Bridge"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_2")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 20, 0)
+light_color = Color(0.7, 0.9, 1, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="CavernGeometry" type="Node3D" parent="."]
+
+[node name="StartLedge" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(12, 1, 12)
+material = SubResource("ShaderMaterial_cyan")
+
+[node name="BridgeSpan1" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+use_collision = true
+size = Vector3(3.6, 0.8, 10)
+material = SubResource("ShaderMaterial_cyan")
+
+[node name="CenterIsland" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -28)
+use_collision = true
+size = Vector3(11, 1.2, 10)
+material = SubResource("ShaderMaterial_cyan")
+
+[node name="SideSpur" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.6, -28)
+use_collision = true
+size = Vector3(6, 1, 6)
+material = SubResource("ShaderMaterial_cyan")
+
+[node name="ExitLedge" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -52)
+use_collision = true
+size = Vector3(13, 1.4, 12)
+material = SubResource("ShaderMaterial_cyan")
+
+[node name="Ferry1" parent="." instance=ExtResource("7_plat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -19.5)
+move_offset = Vector3(0, 0, -3.5)
+travel_time = 2.0
+
+[node name="Ferry2" parent="." instance=ExtResource("7_plat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -37)
+move_offset = Vector3(0, 1.2, -6)
+travel_time = 2.8
+
+[node name="Crystals" type="Node3D" parent="."]
+
+[node name="Crystal1" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -12)
+
+[node name="Crystal2" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.0, -28)
+
+[node name="Crystal3" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3.8, -50)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("5_cp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -28)
+
+[node name="LevelExit" parent="." instance=ExtResource("6_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -56)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 2.5)

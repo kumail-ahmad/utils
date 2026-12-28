@@ -1,0 +1,96 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player_gd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.38
+height = 1.72
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloak"]
+albedo_color = Color(0.16, 0.19, 0.3, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cloak"]
+top_radius = 0.24
+bottom_radius = 0.44
+height = 1.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scarf"]
+albedo_color = Color(0.86, 0.24, 0.22, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_scarf"]
+size = Vector3(0.46, 0.16, 0.56)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(0.95, 0.84, 0.76, 1)
+roughness = 0.75
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.23
+height = 0.46
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pack"]
+albedo_color = Color(0.36, 0.24, 0.16, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_pack"]
+size = Vector3(0.38, 0.42, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lantern"]
+albedo_color = Color(1, 0.78, 0.35, 1)
+emission_enabled = true
+emission = Color(1, 0.65, 0.22, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_lantern"]
+size = Vector3(0.14, 0.2, 0.14)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player_gd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="Cloak" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+material_override = SubResource("StandardMaterial3D_cloak")
+mesh = SubResource("CylinderMesh_cloak")
+
+[node name="Scarf" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0.08)
+material_override = SubResource("StandardMaterial3D_scarf")
+mesh = SubResource("BoxMesh_scarf")
+
+[node name="Head" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.46, 0)
+material_override = SubResource("StandardMaterial3D_skin")
+mesh = SubResource("SphereMesh_head")
+
+[node name="Backpack" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.28)
+material_override = SubResource("StandardMaterial3D_pack")
+mesh = SubResource("BoxMesh_pack")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.52, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 0.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 74.0
+
+[node name="Lantern" type="MeshInstance3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44, -0.24, -0.56)
+material_override = SubResource("StandardMaterial3D_lantern")
+mesh = SubResource("BoxMesh_lantern")
+
+[node name="LanternLight" type="OmniLight3D" parent="CameraPivot/Lantern"]
+light_color = Color(1, 0.72, 0.35, 1)
+light_energy = 1.8
+omni_range = 9.0

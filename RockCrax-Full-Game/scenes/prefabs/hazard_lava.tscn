@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/hazard.gd" id="1_haz_gd"]
+[ext_resource type="Shader" path="res://shaders/crystal_glow.gdshader" id="2_glow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_haz"]
+size = Vector3(8, 0.6, 8)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_magma"]
+render_priority = 0
+shader = ExtResource("2_glow")
+shader_parameter/crystal_color = Color(1, 0.28, 0.08, 1)
+shader_parameter/pulse_speed = 3.2
+shader_parameter/glow_energy = 2.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_magma"]
+size = Vector3(8, 0.4, 8)
+
+[node name="HazardLava" type="Area3D"]
+script = ExtResource("1_haz_gd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_haz")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_magma")
+mesh = SubResource("BoxMesh_magma")

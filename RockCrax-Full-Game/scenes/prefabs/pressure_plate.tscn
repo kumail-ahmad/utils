@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/pressure_plate.gd" id="1_plate_gd"]
+[ext_resource type="Shader" path="res://shaders/crystal_glow.gdshader" id="2_glow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plate"]
+size = Vector3(2.2, 0.8, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_base"]
+albedo_color = Color(0.22, 0.22, 0.28, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_base"]
+size = Vector3(2.4, 0.2, 2.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btn"]
+render_priority = 0
+shader = ExtResource("2_glow")
+shader_parameter/crystal_color = Color(1, 0.72, 0.2, 1)
+shader_parameter/pulse_speed = 2.2
+shader_parameter/glow_energy = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_btn"]
+size = Vector3(1.6, 0.18, 1.6)
+
+[node name="PressurePlate" type="Area3D"]
+script = ExtResource("1_plate_gd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_plate")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_base")
+mesh = SubResource("BoxMesh_base")
+
+[node name="PlateMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+material_override = SubResource("ShaderMaterial_btn")
+mesh = SubResource("BoxMesh_btn")

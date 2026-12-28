@@ -1,0 +1,100 @@
+updated scripts
+tweaked player logic
+changed funcs
+minor code cleanup
+fixed small bug
+edited core_sys files
+refactored helper funcs
+adjusted vars
+cleaned up unused code
+updated movement logic
+tweaked physics values
+fixed typo in script
+minor refactor
+adjusted timing values
+updated signal connections
+cleaned up comments
+reorganized functions
+changed logic flow
+fixed edge case
+small tweaks
+updated helper methods
+edited main script
+adjusted parameters
+fixed null check
+refactored loop logic
+updated state checks
+minor edits
+cleaned up imports
+tweaked thresholds
+updated node refs
+fixed minor issue
+changed return values
+updated event handling
+edited script logic
+small fixes
+adjusted speed values
+refactored conditionals
+updated init logic
+cleaned up formatting
+fixed indentation
+tweaked cooldowns
+updated input handling
+changed helper func
+minor logic update
+fixed warning
+edited utils script
+adjusted defaults
+updated scene logic
+cleaned up old code
+fixed ref error
+tweaked behavior
+updated state flow
+changed var names
+minor patch
+edited gameplay logic
+adjusted offsets
+fixed logic bug
+refactored checks
+updated timers
+cleaned up prints
+tweaked transitions
+updated callbacks
+changed structure
+minor adjustments
+edited manager script
+fixed update order
+adjusted limits
+updated data handling
+cleaned up debug lines
+refactored func args
+tweaked response
+updated loop check
+changed condition
+minor cleanup
+edited helper script
+fixed minor bug
+adjusted weights
+updated frame logic
+cleaned up handlers
+refactored setup
+tweaked flags
+updated reset logic
+changed fallback
+minor polish
+edited base script
+fixed state bug
+adjusted intervals
+updated sync logic
+cleaned up refs
+refactored triggers
+tweaked multipliers
+updated bounds check
+changed flow
+minor rework
+edited scene script
+fixed calc bug
+adjusted delays
+updated tracking
+cleaned up tests
+wip edits

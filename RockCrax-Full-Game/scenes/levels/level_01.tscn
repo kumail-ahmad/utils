@@ -1,0 +1,146 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_controller.gd" id="1_ctrl"]
+[ext_resource type="Shader" path="res://shaders/cavern_rock.gdshader" id="2_rock"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/crystal.tscn" id="4_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/checkpoint.tscn" id="5_cp"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/level_exit.tscn" id="6_exit"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.08, 0.12, 0.2, 1)
+sky_horizon_color = Color(0.18, 0.26, 0.32, 1)
+ground_bottom_color = Color(0.05, 0.06, 0.1, 1)
+ground_horizon_color = Color(0.12, 0.16, 0.22, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.28, 0.36, 0.42, 1)
+ambient_light_energy = 0.78
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.7
+fog_enabled = true
+fog_light_color = Color(0.18, 0.26, 0.3, 1)
+fog_density = 0.011
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mossy"]
+render_priority = 0
+shader = ExtResource("2_rock")
+shader_parameter/base_color = Color(0.22, 0.23, 0.27, 1)
+shader_parameter/moss_color = Color(0.17, 0.38, 0.24, 1)
+shader_parameter/moss_amount = 0.45
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_stone"]
+render_priority = 0
+shader = ExtResource("2_rock")
+shader_parameter/base_color = Color(0.28, 0.26, 0.3, 1)
+shader_parameter/moss_color = Color(0.2, 0.34, 0.25, 1)
+shader_parameter/moss_amount = 0.18
+
+[node name="Level01_MossySinkhole" type="Node3D"]
+script = ExtResource("1_ctrl")
+level_number = 1
+level_title = "Mossy Sinkhole"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 18, 0)
+light_color = Color(0.75, 0.88, 0.96, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="CavernGeometry" type="Node3D" parent="."]
+
+[node name="StartPlatform" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(14, 1, 14)
+material = SubResource("ShaderMaterial_mossy")
+
+[node name="StepStone1" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -10.5)
+use_collision = true
+size = Vector3(4.8, 1, 4.8)
+material = SubResource("ShaderMaterial_mossy")
+
+[node name="StepStone2" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.0, -17)
+use_collision = true
+size = Vector3(4.8, 1, 4.8)
+material = SubResource("ShaderMaterial_mossy")
+
+[node name="MidLanding" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -26)
+use_collision = true
+size = Vector3(12, 1.2, 10)
+material = SubResource("ShaderMaterial_mossy")
+
+[node name="HighBridge" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 2.7, -36.5)
+use_collision = true
+size = Vector3(4.2, 0.8, 9)
+material = SubResource("ShaderMaterial_stone")
+
+[node name="ExitPlateau" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, -48)
+use_collision = true
+size = Vector3(14, 1.4, 12)
+material = SubResource("ShaderMaterial_mossy")
+
+[node name="ArchLeftPillar" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 4.5, -21.5)
+use_collision = true
+size = Vector3(1.6, 6, 1.6)
+material = SubResource("ShaderMaterial_stone")
+
+[node name="ArchRightPillar" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 4.5, -21.5)
+use_collision = true
+size = Vector3(1.6, 6, 1.6)
+material = SubResource("ShaderMaterial_stone")
+
+[node name="ArchLintel" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.8, -21.5)
+use_collision = true
+size = Vector3(10.5, 1.4, 1.8)
+material = SubResource("ShaderMaterial_stone")
+
+[node name="CavernWallWest" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 5, -24)
+use_collision = true
+size = Vector3(3, 18, 66)
+material = SubResource("ShaderMaterial_stone")
+
+[node name="CavernWallEast" type="CSGBox3D" parent="CavernGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, -24)
+use_collision = true
+size = Vector3(3, 18, 66)
+material = SubResource("ShaderMaterial_stone")
+
+[node name="Crystals" type="Node3D" parent="."]
+
+[node name="Crystal1" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -10.5)
+
+[node name="Crystal2" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 4.0, -36.5)
+
+[node name="Crystal3" parent="Crystals" instance=ExtResource("4_crystal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 5.0, -47)
+
+[node name="Checkpoint1" parent="." instance=ExtResource("5_cp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -26)
+
+[node name="LevelExit" parent="." instance=ExtResource("6_exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, -52)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 3)

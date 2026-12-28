@@ -1,0 +1,162 @@
+[17-12-2026 21:28:22.26] No changes. Skipped. 
+[main 8f97da3] tweaked cooldowns
+ 1 file changed, 46 insertions(+), 1 deletion(-)
+remote: Permission to kumail220/fire-mist.git denied to kumail-ahmad.
+fatal: unable to access 'https://github.com/kumail220/fire-mist.git/': The requested URL returned error: 403
+[17-12-2026 21:28:57.46] Pushed: "tweaked cooldowns" (Total commits: 12) 
+[main 7ec7524] edited gameplay logic
+ 1 file changed, 40 insertions(+), 1 deletion(-)
+fatal: User cancelled dialog.
+bash: line 1: /dev/tty: No such device or address
+error: failed to execute prompt script (exit code 1)
+fatal: could not read Password for 'https://kumail220@github.com': No such file or directory
+[18-12-2026 12:43:32.30] Pushed: "edited gameplay logic" (Total commits: 14) 
+[main 59fe5e4] edited core_sys files
+ 1 file changed, 69 insertions(+), 1 deletion(-)
+fatal: User cancelled dialog.
+bash: line 1: /dev/tty: No such device or address
+error: failed to execute prompt script (exit code 1)
+fatal: could not read Password for 'https://kumail220@github.com': No such file or directory
+[18-12-2026 14:04:19.22] Pushed: "edited core_sys files" (Total commits: 15) 
+[18-12-2026 18:44:08.84] No changes. Skipped. 
+[main 4ac3539] tweaked behavior
+ 1 file changed, 55 insertions(+), 1 deletion(-)
+[18-12-2026 18:44:27.67] Committed: "tweaked behavior" (Total commits: 19) 
+[main dc301fd] fixed edge case
+ 1 file changed, 79 insertions(+), 1 deletion(-)
+[18-12-2026 20:25:57.61] Committed: "fixed edge case" (Total commits: 20) 
+[main b7aa003] fixed ref error
+ 1 file changed, 65 insertions(+), 1 deletion(-)
+[18-12-2026 21:28:46.25] Committed: "fixed ref error" (Total commits: 21) 
+[main 737e527] cleaned up debug lines
+ 1 file changed, 454 insertions(+), 385 deletions(-)
+[18-12-2026 22:35:57.35] Committed: "cleaned up debug lines" (Total commits: 22) 
+[main aeadf06] adjusted speed values
+ 1 file changed, 72 insertions(+)
+[19-12-2026  8:27:39.13] Committed: "adjusted speed values" (Total commits: 23) 
+[main 056b29f] updated signal connections
+ 2 files changed, 1129 insertions(+), 1038 deletions(-)
+[19-12-2026 11:13:23.51] Committed: "updated signal connections" (Total commits: 24) 
+[main ec64dd4] edited core_sys files
+ 7 files changed, 63 insertions(+), 1 deletion(-)
+ create mode 100644 scripts/player_controller.gd
+ create mode 100644 scripts/player_controller.gd.uid
+ create mode 100644 scripts/world_builder.gd
+ create mode 100644 scripts/world_builder.gd.uid
+ create mode 100644 scripts/world_entities.gd
+ create mode 100644 scripts/world_entities.gd.uid
+[19-12-2026 12:16:45.49] Committed: "edited core_sys files" (Total commits: 25) 
+[main 1362129] cleaned up debug lines
+ 1 file changed, 139 insertions(+)
+[19-12-2026 13:58:00.35] Committed: "cleaned up debug lines" (Total commits: 26) 
+[main b78caad] tweaked multipliers
+ 1 file changed, 119 insertions(+), 1 deletion(-)
+[19-12-2026 15:05:11.16] Committed: "tweaked multipliers" (Total commits: 27) 
+[main f7a39da] updated loop check
+ 1 file changed, 73 insertions(+), 1 deletion(-)
+[19-12-2026 15:53:15.17] Committed: "updated loop check" (Total commits: 28) 
+[main 2cda280] edited main script
+ 1 file changed, 81 insertions(+), 1 deletion(-)
+[19-12-2026 16:46:41.05] Committed: "edited main script" (Total commits: 29) 
+[main f98545a] cleaned up unused code
+ 3 files changed, 594 insertions(+), 496 deletions(-)
+[19-12-2026 17:55:47.22] Committed: "cleaned up unused code" (Total commits: 30) 
+[main 72ada57] changed flow
+ 1 file changed, 73 insertions(+), 1 deletion(-)
+[19-12-2026 19:58:36.23] Committed: "changed flow" (Total commits: 32) 
+[main 3f6d7a2] adjusted defaults
+ 1 file changed, 105 insertions(+), 1 deletion(-)
+[19-12-2026 21:01:44.59] Committed: "adjusted defaults" (Total commits: 33) 
+[main 730994b] updated timers
+ 7 files changed, 241 insertions(+)
+ create mode 100644 shaders/anime_toon.gdshader
+ create mode 100644 shaders/anime_toon.gdshader.uid
+ create mode 100644 shaders/foliage_wind.gdshader
+ create mode 100644 shaders/foliage_wind.gdshader.uid
+ create mode 100644 shaders/mist_water.gdshader
+ create mode 100644 shaders/mist_water.gdshader.uid
+[19-12-2026 22:13:35.47] Committed: "updated timers" (Total commits: 34) 
+[19-12-2026 22:16:18.58] No changes. Skipped. 
+[main a49d7ad] updated sync logic
+ 2 files changed, 141 insertions(+), 9 deletions(-)
+[19-12-2026 23:23:42.40] Committed: "updated sync logic" (Total commits: 35) 
+[main 760f9e3] adjusted timing values
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+[19-12-2026 23:35:47.60] Committed: "adjusted timing values" (Total commits: 36) 
+[main 1b09460] changed helper func
+ 1 file changed, 114 insertions(+), 1 deletion(-)
+[20-12-2026  7:35:31.03] Committed: "changed helper func" (Total commits: 37) 
+[main de83da8] tweaked behavior
+ 1 file changed, 94 insertions(+), 1 deletion(-)
+[20-12-2026  8:35:50.24] Committed: "tweaked behavior" (Total commits: 38) 
+[main 1dcd913] fixed calc bug
+ 1 file changed, 115 insertions(+), 1 deletion(-)
+[20-12-2026  9:39:30.47] Committed: "fixed calc bug" (Total commits: 39) 
+[main 936ae7a] adjusted parameters
+ 1 file changed, 116 insertions(+), 1 deletion(-)
+[20-12-2026 10:45:12.47] Committed: "adjusted parameters" (Total commits: 40) 
+[main 4cde816] fixed small bug
+ 5 files changed, 898 insertions(+), 973 deletions(-)
+[20-12-2026 11:43:42.70] Committed: "fixed small bug" (Total commits: 41) 
+[main 3b8cd10] fixed warning
+ 1 file changed, 144 insertions(+), 1 deletion(-)
+[20-12-2026 14:14:51.60] Committed: "fixed warning" (Total commits: 43) 
+[main efb969f] minor code cleanup
+ 1 file changed, 156 insertions(+)
+[20-12-2026 16:36:48.40] Committed: "minor code cleanup" (Total commits: 44) 
+[main e00bbdd] wip edits
+ 1 file changed, 67 insertions(+), 1 deletion(-)
+[20-12-2026 17:26:21.90] Committed: "wip edits" (Total commits: 45) 
+[20-12-2026 17:55:35.77] No changes. Skipped. 
+[20-12-2026 17:55:52.04] No changes. Skipped. 
+[main a2a0903] refactored loop logic
+ 1 file changed, 48 insertions(+), 1 deletion(-)
+[20-12-2026 18:05:06.08] Committed: "refactored loop logic" (Total commits: 46) 
+[main 4861976] minor patch
+ 1 file changed, 48 insertions(+), 1 deletion(-)
+[20-12-2026 18:59:10.66] Committed: "minor patch" (Total commits: 47) 
+[main ea846c8] tweaked cooldowns
+ 5 files changed, 447 insertions(+), 1 deletion(-)
+ create mode 100644 scenes/lake_dock.tscn
+ create mode 100644 scenes/ruin_temple.tscn
+ create mode 100644 scenes/start_camp.tscn
+ create mode 100644 scenes/watchtower.tscn
+[20-12-2026 23:54:41.69] Committed: "tweaked cooldowns" (Total commits: 51) 
+[main 69120de] refactored loop logic
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+[21-12-2026  0:37:28.85] Committed: "refactored loop logic" (Total commits: 52) 
+[main a309768] cleaned up formatting
+ 1 file changed, 44 insertions(+), 1 deletion(-)
+[21-12-2026  9:52:16.10] Committed: "cleaned up formatting" (Total commits: 53) 
+[main af7a9e4] fixed null check
+ 1 file changed, 47 insertions(+), 1 deletion(-)
+[21-12-2026 13:06:19.61] Committed: "fixed null check" (Total commits: 55) 
+[main eebd13e] fixed ref error
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+[21-12-2026 14:32:05.66] Committed: "fixed ref error" (Total commits: 56) 
+[main 758523b] tweaked response
+ 2 files changed, 133 insertions(+), 31 deletions(-)
+[21-12-2026 15:33:44.28] Committed: "tweaked response" (Total commits: 57) 
+[main e644b57] cleaned up refs
+ 1 file changed, 47 insertions(+), 1 deletion(-)
+[21-12-2026 16:34:22.29] Committed: "cleaned up refs" (Total commits: 58) 
+[main 9b2b927] edited helper script
+ 1 file changed, 62 insertions(+), 1 deletion(-)
+[21-12-2026 18:11:34.67] Committed: "edited helper script" (Total commits: 59) 
+[21-12-2026 20:05:06.59] No changes. Skipped. 
+[main 444f4ab] updated helper methods
+ 2 files changed, 153 insertions(+), 1 deletion(-)
+ create mode 100644 Fire_and_Mist_Manual.pdf
+[21-12-2026 22:39:20.75] Committed: "updated helper methods" (Total commits: 62) 
+[main d0d9bc9] adjusted intervals
+ 1 file changed, 83 insertions(+), 1 deletion(-)
+[22-12-2026  8:41:07.69] Committed: "adjusted intervals" (Total commits: 63) 
+[main f3ea709] adjusted parameters
+ 1 file changed, 61 insertions(+), 1 deletion(-)
+[22-12-2026  9:52:05.72] Committed: "adjusted parameters" (Total commits: 64) 
+[main b33d68b] fixed small bug
+ 1 file changed, 90 insertions(+), 1 deletion(-)
+[22-12-2026 11:53:32.39] Committed: "fixed small bug" (Total commits: 65) 
+[main 5afdff8] cleaned up unused code
+ 1 file changed, 32 insertions(+)
+[22-12-2026 12:44:18.12] Committed: "cleaned up unused code" (Total commits: 66) 
